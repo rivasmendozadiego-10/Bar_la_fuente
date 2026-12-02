@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Trabaja con nosotros · Bar La Fuente</title>
+    <meta name="description" content="Envía tu candidatura al Bar La Fuente: camarero/a o cocinero/a.">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+    <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+    <header>
+        <a href="index.html"><img src="img/logo.png" alt="Bar La Fuente, inicio"></a>
+        <nav aria-label="Navegación principal">
+            <a href="index.html">Inicio</a>
+            <a href="carta.html">Carta</a>
+            <a href="menu-del-dia.html">Menú del día</a>
+            <a href="bebidas.html">Bebidas</a>
+            <a href="raciones.html">Raciones</a>
+            <a href="alergenos.html">Alérgenos</a>
+            <a href="eventos.html">Eventos</a>
+            <a href="galeria.html">Galería</a>
+            <a href="historia.html">Historia</a>
+            <a href="reservas.html">Reservas</a>
+            <a href="trabaja.html">Trabaja con nosotros</a>
+            <a href="contacto.html">Contacto</a>
+            <a href="faq.html">Preguntas</a>
+        </nav>
+    </header>
+    <main id="contenido-principal" tabindex="-1">
+
+        <form class="trabaja-form" action="#" method="post">
+            <h1>Trabaja con nosotros</h1>
+            <div>
+                <label for="nombre">Nombre:</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Ej.: Ana García"
+                    minlength="2" maxlength="80" required>
+            </div>
+
+            <div>
+                <label for="edad">Edad:</label>
+                <input type="number" id="edad" name="edad" placeholder="Ej.: 25"
+                    min="16" max="99" step="1" required>
+            </div>
+            <div>
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" placeholder="nombre@ejemplo.com"
+                    maxlength="254" required>
+            </div>
+
+            <div>
+                <label for="puesto">Puesto:</label>
+                <select id="puesto" name="puesto" required>
+                    <option value="" disabled selected>Selecciona un puesto...</option>
+                    <option value="camarero">Camarero/a</option>
+                    <option value="cocinero">Cocinero/a</option>
+                </select>
+            </div>
+
+            <div class="turno-grupo" role="group" aria-labelledby="turno-label">
+                <span id="turno-label">Turno (elige al menos uno):</span>
+                <input type="checkbox" id="mananas" name="turno" value="mananas">
+                <label for="mananas">Mañanas</label>
+
+                <input type="checkbox" id="tardes" name="turno" value="tardes">
+                <label for="tardes">Tardes</label>
+            </div>
+
+            <div>
+                <button type="submit">Enviar</button>
+                <button type="reset">Borrar todo</button>
+            </div>
+        </form>
+    </main>
+    <script>
+        const formularioTrabajo = document.querySelector(".trabaja-form");
+        const turnosTrabajo = formularioTrabajo.querySelectorAll('input[name="turno"]');
+        const validarTurnos = () => {
+            const hayTurnoSeleccionado = Array.from(turnosTrabajo).some((turno) => turno.checked);
+            turnosTrabajo[0].required = !hayTurnoSeleccionado;
+            turnosTrabajo[0].setCustomValidity(
+                hayTurnoSeleccionado ? "" : "Selecciona al menos un turno."
+            );
+        };
+
+        turnosTrabajo.forEach((turno) => turno.addEventListener("change", validarTurnos));
+        formularioTrabajo.addEventListener("reset", () => {
+            window.setTimeout(validarTurnos, 0);
+        });
+        validarTurnos();
+    </script>
+    <footer>
+        <p>Bar La Fuente · Calle del Olivo, 12 · 28901 Getafe</p>
+        <p><small>&copy; 2026 Bar La Fuente. Datos ficticios con fines formativos.</small></p>
+    </footer>
+</body>
+
+</html>

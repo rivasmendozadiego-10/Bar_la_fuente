@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Eventos · Bar La Fuente</title>
+    <link rel="stylesheet" href="css/estilos.css">
+
+</head>
+
+<body>
+    <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+    <header>
+       <a href="index.html"><img src="img/logo.png" alt="Bar La Fuente, inicio"></a>
+         <nav aria-label="Navegación principal">
+            <a href=index.html>Inicio</a>
+            <a href=carta.html>Carta</a>
+            <a href=menu-del-dia.html>Menú del día</a>
+            <a href=bebidas.html>Bebidas</a>
+            <a href=raciones.html>Raciones</a>
+            <a href=alergenos.html>Alérgenos</a>
+            <a href=eventos.html>Eventos</a>
+            <a href=galeria.html>Galería</a>
+            <a href=historia.html>Historia</a>
+            <a href=reservas.html>Reservas</a>
+            <a href=trabaja.html>Trabaja con nosotros</a>
+            <a href=contacto.html>Contacto</a>
+            <a href=faq.html>Preguntas</a>
+        </nav>
+    </header>
+    <main id="contenido-principal" class="eventos-layout" tabindex="-1">
+        <div class="contenido-texto">
+            <div class="eventos-intro">
+                <h1>Eventos</h1>
+                <p>Fútbol, música en directo y cata de vermut en el bar.</p>
+            </div>
+            <section class="eventos-programa" aria-labelledby="eventos-programa-titulo">
+                <h2 id="eventos-programa-titulo">Próximos eventos</h2>
+                <div class="eventos-lista">
+                    <article class="evento-card">
+                        <p class="evento-fecha">Sábado 12</p>
+                        <h3>Fútbol en pantalla grande</h3>
+                    </article>
+                    <article class="evento-card">
+                        <p class="evento-fecha">Viernes 18</p>
+                        <h3>Música en directo</h3>
+                    </article>
+                    <article class="evento-card">
+                        <p class="evento-fecha">Domingo 20</p>
+                        <h3>Cata de vermut</h3>
+                    </article>
+                </div>
+                <ul class="eventos-claves" aria-label="Ambiente del bar">
+                    <li>Ambiente del bar</li>
+                    <li>Partido en directo</li>
+                </ul>
+            </section>
+            <section class="eventos-audio-panel" aria-labelledby="eventos-audio-titulo">
+                <h2 id="eventos-audio-titulo">Escucha el ambiente</h2>
+                <div class="eventos-audios">
+                    <div class="evento-audio-item">
+                        <h3 id="ambiente-titulo">Ambiente del bar</h3>
+                        <p id="ambiente-descripcion">Descripción: audio del ambiente del bar.</p>
+                        <audio src="media/ambiente.mp3" controls aria-labelledby="ambiente-titulo"
+                            aria-describedby="ambiente-descripcion"></audio>
+                    </div>
+                    <div class="evento-audio-item">
+                        <h3>Música del bar</h3>
+                        <p>La pista de música no está disponible en este proyecto.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <div class="contenido-media eventos-media">
+            <h2 id="video-presentacion-titulo">Vídeo de presentación</h2>
+            <video src="media/presentacion.mp4" controls aria-labelledby="video-presentacion-titulo">
+                <track kind="captions" src="media/presentacion.es.vtt" srclang="es" label="Español" default>
+            </video>
+            <details class="video-transcripcion">
+                <summary>Leer la transcripción del vídeo</summary>
+                <p>Bienvenidos al Bar La Fuente. Tapas, cañas y menú del día en Getafe.</p>
+            </details>
+            <blockquote>"Aquí se come como en casa" <cite>— Un cliente</cite></blockquote>
+        </div>
+    </main>
+    <footer>
+        <p>Bar La Fuente · Calle del Olivo, 12 · 28901 Getafe</p>
+        <p><small>&copy; 2026 Bar La Fuente. Datos ficticios con fines formativos.</small></p>
+    </footer>
+</body>
+
+</html>
+
